@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniLife Wellness Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* General Reset and Base Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #e9f0f6; /* Light Blue-Gray Background */
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header Styling */
+        header {
+            background-color: #0077b6; /* Primary Navy Blue */
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            margin-bottom: 5px;
+        }
+
+        #toggle-admin-btn {
+            background-color: #ffc300; /* Yellow for Admin button */
+            color: #333;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        #toggle-admin-btn:hover {
+            background-color: #e6b000;
+        }
+
+        /* Navigation Styling */
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #005f90; /* Slightly darker primary color */
+            flex-wrap: wrap; /* Allows wrapping on small screens */
+        }
+
+        nav a {
+            color: white;
+            padding: 14px 15px;
+            text-decoration: none;
+            text-align: center;
+            transition: background-color 0.3s, color 0.3s;
+            font-size: 0.9em;
+        }
+
+        nav a i {
+            margin-right: 5px;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: #0096c7; /* Lighter blue on hover/active */
+            color: #fff;
+        }
+
+        /* Container and Card Styles */
+        .container {
+            padding: 20px;
+            max-width: 900px;
+            margin: 20px auto;
+        }
+
+        .section-card {
+            background-color: white;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .section-card h2 {
+            color: #0077b6;
+            margin-top: 0;
+            border-bottom: 1px solid #e9f0f6;
+            padding-bottom: 10px;
+        }
+
+        /* Resource Item Styling */
+        .resource-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px dashed #ccc;
+        }
+
+        .resource-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Buttons and Links */
+        .button {
+            background-color: #4CAF50; /* Success Green */
+            color: white;
+            padding: 10px 15px;
+            text-align: center;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: background-color 0.3s;
+            font-size: 0.9em;
+        }
+
+        .button:hover {
+            background-color: #45a049;
+        }
+
+        .button.secondary {
+            background-color: #6c757d; /* Secondary Gray */
+        }
+
+        .button.secondary:hover {
+            background-color: #5a6268;
+        }
+
+        .button.small {
+            padding: 5px 10px;
+            font-size: 0.8em;
+        }
+
+        /* Lists and Services */
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            background-color: #f8f9fa;
+            padding: 8px;
+            margin-bottom: 5px;
+            border-radius: 4px;
+        }
+
+        .service-list a {
+            color: #0077b6;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .service-list i {
+            color: #0077b6;
+            margin-right: 8px;
+        }
+
+        /* Admin Form & Dashboard */
+        #admin-login-form input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        #admin-dashboard {
+            background-color: #fff8e1; /* Light warning color */
+            border: 1px solid #ffecb3;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #005f90;
+            color: white;
+            font-size: 0.8em;
+        }
+
+        /* Utility Class for JS Hiding */
+        .hidden {
+            display: none !important;
+        }
+        .hidden-section {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>UniLife Wellness Hub</h1>
+        <p>Holistic health resources for students.</p>
+        <button id="toggle-admin-btn" onclick="toggleAdminView()">Admin Login</button>
+    </header>
+
+    <nav id="student-nav">
+        <a href="#mental" class="active" data-section="mental"><i class="fas fa-brain"></i> Mental Health</a>
+        <a href="#fitness" data-section="fitness"><i class="fas fa-running"></i> Fitness Programs</a>
+        <a href="#nutrition" data-section="nutrition"><i class="fas fa-carrot"></i> Nutrition Advice</a>
+        <a href="#services" data-section="services"><i class="fas fa-hand-holding-medical"></i> Seek Services</a>
+        <a href="#progress" data-section="progress"><i class="fas fa-chart-line"></i> My Progress</a>
+    </nav>
+
+    <div class="container">
+        <div id="student-view">
+
+            <div id="mental" class="section-card active-section">
+                <h2>🧠 Mental Health Support</h2>
+                <p>Access **confidential resources** to manage stress and anxiety.</p>
+                <div class="resource-item">
+                    <i class="fas fa-headphones"></i> Guided Meditation Tracks
+                    <button class="button small" onclick="logAction('Access Meditation')">Listen Now</button>
+                </div>
+                <div class="resource-item">
+                    <i class="fas fa-comments"></i> Counselor Booking (Online)
+                    <a href="#" class="button secondary small">Book Now</a>
+                </div>
+            </div>
+
+            <div id="fitness" class="section-card hidden-section">
+                <h2>💪 Fitness Programs</h2>
+                <p>Join the **"30-Day Move Challenge"** and track your activity.</p>
+                <ul>
+                    <li>**Program 1:** Dorm Room Yoga (Video Series)</li>
+                    <li>**Program 2:** Campus Running Routes (Map/Guide)</li>
+                </ul>
+                <button class="button" onclick="logAction('Join Fitness Challenge')">Join Challenge</button>
+            </div>
+
+            <div id="nutrition" class="section-card hidden-section">
+                <h2>🍎 Nutrition Advice</h2>
+                <p>Resources for healthy, budget-friendly meal planning.</p>
+                <div class="resource-item">
+                    <i class="fas fa-utensils"></i> Featured Recipe: **5-Ingredient Vegan Chili**
+                </div>
+                <div class="resource-item">
+                    <i class="fas fa-user-tie"></i> Book a Dietitian Consultation
+                </div>
+                <button class="button" onclick="logAction('Nutrition Consultation Request')">Request Info</button>
+            </div>
+
+            <div id="services" class="section-card hidden-section">
+                <h2>🏥 Seek Services (Immediate Help)</h2>
+                <p>Direct contacts for campus and emergency health services.</p>
+                <ul class="service-list">
+                    <li><i class="fas fa-phone-alt"></i> **Urgent Mental Health Line:** <a href="tel:555-5678">555-5678</a> (24/7)</li>
+                    <li><i class="fas fa-syringe"></i> **Campus Medical Clinic:** <a href="tel:555-1234">555-1234</a></li>
+                </ul>
+            </div>
+
+            <div id="progress" class="section-card hidden-section">
+                <h2>📊 My Progress & Metrics</h2>
+                <p>Your platform usage and program participation history.</p>
+                <div id="usage-log">
+                    <p>No recent activity. Start exploring resources!</p>
+                </div>
+                <p><strong>Total Program Enrollments:</strong> <span id="enrollments-count">0</span></p>
+            </div>
+
+        </div>
+        
+        <div id="admin-view" class="hidden">
+            <h2>🔐 Admin Panel</h2>
+            <form id="admin-login-form">
+                <input type="text" placeholder="Admin Username" required><br>
+                <input type="password" placeholder="Password" required><br>
+                <button type="submit" class="button">Log In</button>
+            </form>
+
+            <div id="admin-dashboard" class="hidden">
+                <h3>Admin Metrics Overview</h3>
+                <p><strong>Total Platform Users:</strong> 7,500 students</p>
+                <p><strong>Most Popular Resource (Clicks):</strong> Guided Meditation (850)</p>
+                <p><strong>Active Program Enrollment:</strong> 30-Day Move Challenge (<span id="admin-enrollments">0</span> students)</p>
+                <button class="button secondary">Manage Content</button>
+                <button class="button secondary">Export Usage Data</button>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 UniLife Wellness. Confidentiality is our priority.</p>
+    </footer>
+
+    <script>
+        // --- Global State Simulation (Placeholder for a Backend Database) ---
+        let userActions = [];
+        let enrollmentCount = 0; // Tracks enrollment in fitness programs
+
+        // --- Core Functionality on Page Load ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Setup Navigation
+            const navLinks = document.querySelectorAll('#student-nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetSectionId = this.getAttribute('data-section');
+                    showSection(targetSectionId);
+                    
+                    // Update active state in navigation
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // 2. Setup Admin Login
+            document.getElementById('admin-login-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                // Mock authentication - any input works for this simulation
+                document.getElementById('admin-login-form').classList.add('hidden');
+                document.getElementById('admin-dashboard').classList.remove('hidden');
+                document.getElementById('admin-enrollments').textContent = enrollmentCount; // Sync admin metric
+                alert("Admin Logged In. Metrics are live-synced.");
+            });
+        });
+
+        // --- Navigation Logic ---
+
+        /**
+         * Hides all content sections and shows the requested one.
+         * @param {string} sectionId - The ID of the section to display.
+         */
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.section-card');
+            sections.forEach(section => {
+                section.classList.add('hidden-section');
+            });
+
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden-section');
+            }
+
+            // Refresh progress section whenever it's shown
+            if (sectionId === 'progress') {
+                updateProgressMetrics();
+            }
+        }
+
+        // --- Usage Tracking and Metrics Simulation (Admin/Progress Feature) ---
+
+        /**
+         * Simulates logging a user action for usage metrics.
+         * @param {string} action - Description of the action taken.
+         */
+        function logAction(action) {
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = `[${timestamp}] ${action}`;
+
+            userActions.unshift(logEntry); // Add to the start of the array
+            
+            // Simulate program enrollment tracking
+            if (action.includes('Join')) {
+                enrollmentCount++;
+                document.getElementById('enrollments-count').textContent = enrollmentCount;
+                // Update admin view if it's open
+                if (!document.getElementById('admin-dashboard').classList.contains('hidden')) {
+                    document.getElementById('admin-enrollments').textContent = enrollmentCount;
+                }
+                alert(`Success! You have enrolled in the program. You are student #${enrollmentCount} to join.`);
+            } else {
+                alert(`${action} successfully logged.`);
+            }
+
+            // Update progress view
+            updateProgressMetrics();
+        }
+
+        /**
+         * Updates the 'My Progress' section with current metrics.
+         */
+        function updateProgressMetrics() {
+            const usageLogElement = document.getElementById('usage-log');
+            usageLogElement.innerHTML = '<h4>Recent Activity:</h4>';
+            
+            if (userActions.length === 0) {
+                usageLogElement.innerHTML += '<p>No recent activity. Start exploring resources!</p>';
+            } else {
+                const ul = document.createElement('ul');
+                // Display only the last 5 actions for a cleaner view
+                userActions.slice(0, 5).forEach(log => {
+                    const li = document.createElement('li');
+                    li.textContent = log;
+                    ul.appendChild(li);
+                });
+                usageLogElement.appendChild(ul);
+            }
+        }
+
+        // --- View Toggling (Admin/Student) ---
+
+        /**
+         * Toggles between the Student and Admin views.
+         */
+        function toggleAdminView() {
+            const studentView = document.getElementById('student-view');
+            const adminView = document.getElementById('admin-view');
+            const studentNav = document.getElementById('student-nav');
+            const toggleBtn = document.getElementById('toggle-admin-btn');
+
+            if (studentView.classList.contains('hidden')) {
+                // Switch to Student View
+                studentView.classList.remove('hidden');
+                studentNav.classList.remove('hidden');
+                adminView.classList.add('hidden');
+                toggleBtn.textContent = 'Admin Login';
+            } else {
+                // Switch to Admin View
+                studentView.classList.add('hidden');
+                studentNav.classList.add('hidden');
+                adminView.classList.remove('hidden');
+                toggleBtn.textContent = 'Back to Student View';
+            }
+        }
+    </script>
+
+</body>
+</html>
